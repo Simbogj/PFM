@@ -46,7 +46,7 @@ const AccountForm = ({ account, onSuccess, onCancel }) => {
         {errors.account_name && <p className="text-xs text-red-500 mt-1">{errors.account_name.message}</p>}
       </div>
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
           <label className="label">Account Type *</label>
           <select className={`input ${errors.account_type_code ? 'border-red-400' : ''}`}
@@ -62,7 +62,7 @@ const AccountForm = ({ account, onSuccess, onCancel }) => {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
           <label className="label">Bank Name</label>
           <input className="input" placeholder="e.g. Commercial Bank of Ethiopia" {...register('bank_name')} />
@@ -83,12 +83,12 @@ const AccountForm = ({ account, onSuccess, onCancel }) => {
 
       <div>
         <label className="label">Color</label>
-        <div className="flex gap-2 flex-wrap mt-1">
+        <div className="flex gap-1 flex-wrap mt-1">
           {COLORS.map(c => (
-            <label key={c} className="cursor-pointer">
+            <label key={c} className="cursor-pointer min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors">
               <input type="radio" value={c} {...register('color')} className="sr-only" />
               <div
-                className={`w-7 h-7 rounded-full border-2 transition-transform hover:scale-110 ${watch('color') === c ? 'border-gray-800 dark:border-white scale-110' : 'border-transparent'}`}
+                className={`w-7 h-7 rounded-full border-2 transition-transform hover:scale-110 ${watch('color') === c ? 'border-gray-800 dark:border-white scale-110 ring-2 ring-primary-500/40' : 'border-transparent'}`}
                 style={{ backgroundColor: c }}
               />
             </label>

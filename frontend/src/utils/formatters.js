@@ -8,6 +8,15 @@ export const formatCurrency = (amount, currency = 'ETB') => {
   }).format(num) + ' ' + currency;
 };
 
+const CURRENCY_VALUE_RE = /^([+-]?[\d,.\s]+?)\s+([A-Z]{2,5})$/;
+
+export const splitCurrencyValue = (value) => {
+  const str = value !== null && value !== undefined ? String(value) : '—';
+  const match = str.match(CURRENCY_VALUE_RE);
+  if (!match) return { amount: str, currency: null };
+  return { amount: match[1], currency: match[2] };
+};
+
 export const formatCurrencyCompact = (amount, currency = 'ETB') => {
   const num = parseFloat(amount) || 0;
   if (num >= 1_000_000) return `${(num / 1_000_000).toFixed(1)}M ${currency}`;

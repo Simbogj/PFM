@@ -37,8 +37,8 @@ const Sidebar = ({ collapsed, onToggle, onClose }) => {
     `}>
 
       {/* ── Logo / Header ── */}
-      <div className="flex items-center gap-3 px-4 py-4 border-b border-gray-700/50 flex-shrink-0">
-        <div className="w-8 h-8 bg-primary-500 rounded-lg flex items-center justify-center flex-shrink-0">
+      <div className="flex items-center gap-3 px-4 h-14 sm:h-16 border-b border-gray-800/80 flex-shrink-0">
+        <div className="w-8 h-8 bg-primary-600 rounded-lg flex items-center justify-center flex-shrink-0">
           <DollarSign className="w-5 h-5 text-white" />
         </div>
         {!collapsed && (
@@ -49,22 +49,26 @@ const Sidebar = ({ collapsed, onToggle, onClose }) => {
         )}
         {/* Desktop collapse toggle */}
         <button
+          type="button"
           onClick={onToggle}
-          className="hidden md:flex p-1 rounded-lg hover:bg-gray-700 text-gray-400 transition-colors flex-shrink-0"
+          aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          className="hidden md:flex min-w-[36px] min-h-[36px] items-center justify-center rounded-lg hover:bg-gray-800 active:bg-gray-700 text-gray-400 hover:text-white transition-colors flex-shrink-0"
         >
           {collapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
         </button>
         {/* Mobile close button */}
         <button
+          type="button"
           onClick={onClose}
-          className="md:hidden p-1 rounded-lg hover:bg-gray-700 text-gray-400 transition-colors flex-shrink-0"
+          aria-label="Close menu"
+          className="md:hidden min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center rounded-lg hover:bg-gray-800 active:bg-gray-700 text-gray-400 hover:text-white transition-colors flex-shrink-0"
         >
-          <X className="w-4 h-4" />
+          <X className="w-5 h-5" />
         </button>
       </div>
 
       {/* ── Navigation ── */}
-      <nav className="flex-1 overflow-y-auto py-3 px-2 space-y-0.5">
+      <nav className="flex-1 overflow-y-auto py-3 px-2 space-y-1">
         {NAV.map(({ label, path, icon: Icon }) => {
           const isActive = path === '/'
             ? location.pathname === '/'
@@ -74,10 +78,10 @@ const Sidebar = ({ collapsed, onToggle, onClose }) => {
               key={path}
               to={path}
               title={collapsed ? label : undefined}
-              className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors ${
+              className={`flex items-center gap-3 px-3 min-h-[44px] py-2.5 rounded-lg text-sm font-medium transition-colors ${
                 isActive
                   ? 'bg-primary-600 text-white'
-                  : 'text-gray-400 hover:text-white hover:bg-gray-700/60'
+                  : 'text-gray-400 hover:text-white hover:bg-gray-800/80 active:bg-gray-800'
               }`}
             >
               <Icon className="w-4 h-4 flex-shrink-0" />
@@ -88,10 +92,10 @@ const Sidebar = ({ collapsed, onToggle, onClose }) => {
       </nav>
 
       {/* ── User / Logout ── */}
-      <div className="border-t border-gray-700/50 px-2 py-3 flex-shrink-0">
+      <div className="border-t border-gray-800/80 px-2 py-3 flex-shrink-0">
         {!collapsed && (
-          <div className="flex items-center gap-2 px-2 mb-2">
-            <div className="w-7 h-7 bg-primary-500 rounded-full flex items-center justify-center flex-shrink-0 text-xs font-bold">
+          <div className="flex items-center gap-2.5 px-2 mb-2">
+            <div className="w-8 h-8 bg-primary-600 rounded-full flex items-center justify-center flex-shrink-0 text-xs font-bold">
               {user?.first_name?.[0]?.toUpperCase() || 'U'}
             </div>
             <div className="flex-1 min-w-0">
@@ -103,9 +107,10 @@ const Sidebar = ({ collapsed, onToggle, onClose }) => {
           </div>
         )}
         <button
+          type="button"
           onClick={logout}
           title={collapsed ? 'Logout' : undefined}
-          className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-gray-400 hover:text-white hover:bg-gray-700/60 w-full transition-colors"
+          className="flex items-center gap-3 px-3 min-h-[44px] py-2 rounded-lg text-sm font-medium text-gray-400 hover:text-white hover:bg-gray-800/80 active:bg-gray-800 w-full transition-colors"
         >
           <LogOut className="w-4 h-4 flex-shrink-0" />
           {!collapsed && <span>Logout</span>}
