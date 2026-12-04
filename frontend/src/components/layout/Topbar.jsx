@@ -1,6 +1,7 @@
-import { Bell, Sun, Moon, Menu, DollarSign } from 'lucide-react';
+import { Sun, Moon, Menu, DollarSign } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 import { useAuth } from '../../context/AuthContext';
+import NotificationsMenu from './NotificationsMenu';
 
 const Topbar = ({ onMenuClick }) => {
   const { toggle, isDark } = useTheme();
@@ -42,16 +43,7 @@ const Topbar = ({ onMenuClick }) => {
           {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
         </button>
 
-        <button
-          type="button"
-          className="min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center hover:bg-gray-100 dark:hover:bg-gray-700/70 active:bg-gray-200 dark:active:bg-gray-700 text-gray-500 dark:text-gray-300 relative transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500"
-          aria-label="Notifications"
-        >
-          <span className="relative inline-flex">
-            <Bell className="w-5 h-5" />
-            <span className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-red-500 rounded-full ring-2 ring-white dark:ring-gray-800" />
-          </span>
-        </button>
+        <NotificationsMenu />
 
         <div
           className="w-9 h-9 bg-primary-600 rounded-full flex items-center justify-center text-white text-sm font-semibold ml-1 flex-shrink-0 ring-2 ring-primary-500/20 select-none"

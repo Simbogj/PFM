@@ -168,4 +168,13 @@ export const reportsAPI = {
   getCalendarEvents: (params) => api.get('/reports/calendar-events', { params }),
 };
 
+// ── Notifications ────────────────────────────────────────────
+export const notificationsAPI = {
+  getAll: () => api.get('/notifications'),
+  markRead: (id) => api.put(`/notifications/${id}/read`),
+  markAllRead: () => api.put('/notifications/read-all'),
+  remove: (id) => api.delete(`/notifications/${id}`),
+  clearRead: () => api.delete('/notifications'),
+};
+
 export default api;

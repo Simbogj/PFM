@@ -24,6 +24,7 @@ const budgetsRoutes = require('./routes/budgets.routes');
 const goalsRoutes = require('./routes/goals.routes');
 const reportsRoutes = require('./routes/reports.routes');
 const dashboardRoutes = require('./routes/dashboard.routes');
+const notificationsRoutes = require('./routes/notifications.routes');
 
 const app = express();
 
@@ -90,6 +91,7 @@ app.use('/api/payments', paymentsRoutes);
 app.use('/api/budgets', budgetsRoutes);
 app.use('/api/goals', goalsRoutes);
 app.use('/api/reports', reportsRoutes);
+app.use('/api/notifications', notificationsRoutes);
 
 // ─── 404 & Error handling ─────────────────────────────────────
 app.use(notFound);
